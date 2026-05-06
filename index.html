@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dolce Vitta: pizzas artesanales, burganzas rellenas, ensaladas frescas y delivery rápido con sabor auténtico.">
+<title>Dolce Vitta — Innovación de la Comida Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== VARIABLES ===== */
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #8B6914;
+    --cream: #F5EDD6;
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --white: #FAFAFA;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== GRAIN OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.98), transparent);
+    transition: background 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--cream); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(192,57,43,0.08) 0%, transparent 60%),
+      var(--black);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    padding: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: 6px;
+    color: var(--cream);
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+  }
+
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-title::after {
+    content: 'DOLCE VITTA';
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.15);
+    transform: translate(3px, 3px);
+    z-index: -1;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-divider .line {
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark));
+  }
+
+  .hero-divider .line:last-child {
+    background: linear-gradient(to left, transparent, var(--gold-dark));
+  }
+
+  .hero-divider .star { color: var(--gold); font-size: 1rem; }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.4s ease both;
+    margin-bottom: 1rem;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(245,237,214,0.7);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.15);
+    transition: left 0.4s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-primary:hover::before { left: 100%; }
+
+  .btn-outline {
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeUp 1s 1.2s ease both;
+    opacity: 0.8;
+    text-shadow: 0 0 10px rgba(201,168,76,0.5);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ===== HERO SLIDER ===== */
+  .hero-slider {
+    margin: 2rem 0;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .slider-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .slide.active { opacity: 1; }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .slider-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.3);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .slider-dots .dot.active { background: var(--gold); }
+
+  /* ===== FEATURES STRIP ===== */
+  .features-strip {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 0.8rem 0;
+  }
+
+  .features-track {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .features-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .features-track .dot {
+    color: rgba(0,0,0,0.4);
+    margin: 0 0.5rem;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-dark));
+    margin-bottom: 1.5rem;
+  }
+
+  /* ===== MENU ===== */
+  #menu {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #menu::before {
+    content: 'MENU';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: rgba(201,168,76,0.03);
+    letter-spacing: 10px;
+    pointer-events: none;
+  }
+
+  .menu-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .menu-tab {
+    padding: 0.7rem 2rem;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gray);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 700;
+  }
+
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .menu-item {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.4s;
+    overflow: hidden;
+    cursor: pointer;
+    display: none;
+  }
+
+  .menu-item.visible { display: block; }
+
+  .menu-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .menu-item:hover::before { opacity: 1; }
+  .menu-item:hover { transform: translateY(-4px); z-index: 2; }
+
+  .item-tag {
+    display: inline-block;
+    background: var(--gold-dark);
+    color: var(--gold-light);
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .item-tag.nuevo { background: var(--red-dark); color: #ff9999; }
+  .item-tag.popular { background: #1a4a1a; color: #6fcf6f; }
+
+  .item-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .item-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 1.2rem;
+  }
+
+  .item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .item-price .currency {
+    font-size: 1rem;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .add-btn {
+    width: 40px; height: 40px;
+    background: transparent;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .add-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ===== ABOUT ===== */
+  #nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-badge-circle {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, rgba(10,10,10,0) 70%);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .about-inner-circle {
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotateSlow 30s linear infinite;
+    position: absolute;
+  }
+
+  .about-logo-placeholder {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dark), var(--black));
+    border: 2px solid var(--gold-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 2;
+  }
+
+  .about-logo-placeholder .big-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+  .about-logo-placeholder h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+  }
+
+  .about-logo-placeholder p {
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .stat-cards {
+    position: absolute;
+    bottom: -1rem;
+    right: -2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .stat-card {
+    background: var(--dark);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1rem 1.5rem;
+    min-width: 160px;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .about-text p {
+    color: rgba(245,237,214,0.65);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-size: 1rem;
+  }
+
+  .values-list {
+    list-style: none;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .values-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .values-list li::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonios {
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 4rem auto 0;
+  }
+
+  .testimonial-card {
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem;
+    text-align: left;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .testimonial-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 0.5;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .testimonial-text {
+    color: rgba(245,237,214,0.75);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 1.2rem;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--red-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+
+  .author-meta {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+  }
+
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.3rem; }
+
+  /* ===== PEDIDO ===== */
+  #pedido {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .order-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .order-form {
+    background: var(--dark);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3.5rem;
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 0.9rem 1.2rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold-dark);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-group select option { background: var(--dark); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.2rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ===== FAQ ===== */
+  #faq {
+    background: var(--dark);
+    padding: 4rem 0;
+  }
+
+  .faq-header {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 2rem auto 0;
+  }
+
+  .faq-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 1.5rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .faq-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(201,168,76,0.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  }
+
+  .faq-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0;
+    color: var(--gold);
+    position: relative;
+    padding-right: 2rem;
+  }
+
+  .faq-item h4::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--cream);
+  }
+
+  .faq-item.open h4::after {
+    content: '−';
+    color: var(--gold);
+  }
+
+  .faq-item p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+  }
+
+  .faq-item.open p {
+    max-height: 1000px;
+    opacity: 1;
+    margin-top: 0.75rem;
+  }
+
+  .faq-tips {
+    max-width: 720px;
+    margin: 2.5rem auto 0;
+    padding: 2rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 18px;
+  }
+
+  .faq-tips h3 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .faq-tips ol {
+    list-style: decimal inside;
+    color: var(--cream);
+    line-height: 1.8;
+  }
+
+  .faq-tips li {
+    margin-bottom: 0.8rem;
+  }
+
+  .faq-tips strong {
+    color: var(--cream);
+  }
+
+  /* ===== CONTACT STRIP ===== */
+  #contacto {
+    background: var(--gold);
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .contact-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--black);
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-left p {
+    color: rgba(0,0,0,0.6);
+    font-size: 0.9rem;
+  }
+
+  .contact-right {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(0,0,0,0.1);
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--black);
+    transition: background 0.3s;
+  }
+
+  .contact-item:hover { background: rgba(0,0,0,0.2); }
+
+  .contact-item .icon { font-size: 1.3rem; }
+
+  .contact-item-text .label {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.6;
+  }
+
+  .contact-item-text .value {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    letter-spacing: 5px;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    color: var(--gray);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-dark);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.8rem; }
+  .footer-col ul li a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.05);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    color: rgba(136,136,136,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+
+  .footer-bottom span { color: var(--gold-dark); }
+
+  .footer-bottom a {
+    color: rgba(136,136,136,0.7);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 300;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .footer-bottom a:hover {
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  /* ===== FLOATING CART ===== */
+  .cart-fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--gold);
+    color: var(--black);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.3s;
+    text-decoration: none;
+    border: none;
+  }
+
+  .cart-fab:hover { transform: scale(1.1); background: var(--gold-light); }
+
+  .cart-count {
+    position: absolute;
+    top: -5px; right: -5px;
+    background: var(--red);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .cart-total {
+    position: absolute;
+    bottom: -5px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    color: var(--gold);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    white-space: nowrap;
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .toast {
+    position: fixed;
+    bottom: 6rem;
+    right: 2rem;
+    background: var(--dark);
+    border: 1px solid var(--gold-dark);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    color: var(--cream);
+    font-size: 0.85rem;
+    z-index: 300;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 280px;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast strong { color: var(--gold); display: block; margin-bottom: 0.2rem; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    #nosotros { grid-template-columns: 1fr; }
+    .about-badge-circle { width: 300px; height: 300px; }
+    .about-inner-circle { width: 260px; height: 260px; }
+    .about-logo-placeholder { width: 220px; height: 220px; }
+    .stat-cards { position: static; margin-top: 2rem; flex-direction: row; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+    .footer-bottom { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    #contacto { padding: 3rem 2rem; flex-direction: column; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-form { padding: 2rem; }
+    .hero-slider { margin: 1rem 0; }
+    .slider-container { width: 250px; height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">DOLCE<span> VITTA</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#pedido">Pedir</a></li>
+    <li><a href="#pedido" class="nav-cta">Ordenar Ahora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div style="position:relative; z-index:2;">
+    <div class="hero-badge">★ Calidad · Sabor · Confianza ★</div>
+    <h1 class="hero-title">DOLCE<br><span class="gold">VITTA</span></h1>
+    <div class="hero-divider">
+      <div class="line"></div>
+      <span class="star">✦</span>
+      <div class="line"></div>
+    </div>
+    <!-- HERO SLIDER -->
+    <div class="hero-slider">
+      <div class="slider-container">
+        <div class="slide active">
+          <img src="asset/nuestro logo.jpeg" alt="Nuestro Logo">
+        </div>
+        <div class="slide">
+          <img src="asset/publicidad.jpeg" alt="Publicidad">
+        </div>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active" onclick="setSlide(0)"></span>
+        <span class="dot" onclick="setSlide(1)"></span>
+      </div>
+    </div>
+    <p class="hero-sub">Innovación de la Comida Fast</p>
+    <p class="hero-desc">Comida artesanal hecha con ingredientes frescos, sabor auténtico y el amor de siempre. Pizzas, burganzas y mucho más.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Ver el Menú</a>
+      <a href="#pedido" class="btn-outline">Hacer un Pedido</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="features-strip">
+  <div class="features-track" id="marqueeTrack">
+    <span>🍕 Pizzas Artesanales</span><span class="dot">◆</span>
+    <span>🍔 Burganzas Rellenas</span><span class="dot">◆</span>
+    <span>🍕 Prepizzas sin conservantes</span><span class="dot">◆</span>
+    <span>⭐ Ingredientes Premium</span><span class="dot">◆</span>
+    <span>🚀 Entrega a Domicilio</span><span class="dot">◆</span>
+    <span>💛 Hecho con Amor</span><span class="dot">◆</span>
+    <!-- duplicated for seamless loop -->
+    <span>🍕 Pizzas Artesanales</span><span class="dot">◆</span>
+    <span>🍔 Burganzas</span><span class="dot">◆</span>
+    <span>🍕 Prepizzas sin conservantes</span><span class="dot">◆</span>
+    <span>⭐ Ingredientes Premium</span><span class="dot">◆</span>
+    <span>🚀 Entrega a Domicilio</span><span class="dot">◆</span>
+    <span>💛 Hecho con Amor</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-label">Lo que ofrecemos</div>
+    <h2 class="section-title">Nuestro <em>Menú</em></h2>
+    <div class="section-divider" style="margin: 0 auto 1.5rem;"></div>
+    <p style="color:var(--gray); font-weight:300; font-size:0.95rem; line-height:1.7;">Cada plato es preparado al momento con ingredientes frescos y técnicas artesanales que garantizan un sabor único.</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button type="button" class="menu-tab active" onclick="filterMenu('todos', this)">Todos</button>
+    <button type="button" class="menu-tab" onclick="filterMenu('pizza', this)">🍕 Pizzas</button>
+    <button type="button" class="menu-tab" onclick="filterMenu('burguesa', this)">🍔 Burganzas</button>
+    <button type="button" class="menu-tab" onclick="filterMenu('prepizza', this)">🧱 Prepizzas</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-item visible" data-cat="pizza">
+      <span class="item-tag popular">★ Más Pedida</span>
+      <span class="item-icon">🍕</span>
+      <h3 class="item-name">Pizza Dolce Clásica</h3>
+      <p class="item-desc">Masa artesanal crujiente, salsa de tomate casera, mozzarella fresca y aceitunas verdes. La favorita de la familia.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>18.500</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="burguesa">
+      <span class="item-tag nuevo">Nuevo</span>
+      <span class="item-icon">🍔</span>
+      <h3 class="item-name">Burganzas</h3>
+      <p class="item-desc">Masa artesanal elaborada por nosotros, carne picada de la mas alta calidad, huevo, tocino, jamón y muzzarella. Elegancia en cada bocado.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>24.900</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="pizza">
+      <span class="item-tag">Artesanal</span>
+      <span class="item-icon">🍕</span>
+      <h3 class="item-name">Pizza Cuatro Quesos</h3>
+      <p class="item-desc">Mozzarella, gorgonzola, parmesano y queso crema sobre base blanca. Intensidad y cremosidad en perfecto equilibrio.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>22.000</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="burguesa">
+      <span class="item-tag popular">★ Más Pedida</span>
+      <span class="item-icon">🍔</span>
+      <h3 class="item-name">Burganza La Vitta</h3>
+      <p class="item-desc">Medallón de carne premium, huevo frito, queso cheddar y salsa secreta de la casa. La original.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>16.800</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="burguesa">
+      <span class="item-tag nuevo">Nuevo</span>
+      <span class="item-icon">🍔</span>
+      <h3 class="item-name">Burganza Doble Gold</h3>
+      <p class="item-desc">Doble medallón artesanal, doble queso, bacon crocante, cebolla caramelizada y aderezo de mostaza honey. Puro sabor.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>21.500</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="burguesa">
+      <span class="item-tag">Artesanal</span>
+      <span class="item-icon">🍔</span>
+      <h3 class="item-name">Burganza Veggie</h3>
+      <p class="item-desc">Medallón de garbanzos y especias, aguacate fresco, lechuga, tomate y mayonesa de cilantro. Deliciosa sin carne.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>15.200</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="prepizza">
+      <span class="item-tag nuevo">Nuevo</span>
+      <span class="item-icon">🧱</span>
+      <h3 class="item-name">Prepizza Clásica</h3>
+      <p class="item-desc">Masa lista para hornear con salsa de tomate, mozzarella y orégano. Ideal para terminar en casa con tu toque personal.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>14.500</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item visible" data-cat="prepizza">
+      <span class="item-tag">Especial</span>
+      <span class="item-icon">🧱</span>
+      <h3 class="item-name">Prepizza Horno de Piedra</h3>
+      <p class="item-desc">Base artesanal precocida, con mezcla de harinas premium y toque de aceite de oliva. Lista para un resultado profesional.</p>
+      <div class="item-footer">
+        <div class="item-price"><span class="currency">$</span>16.800</div>
+        <button type="button" class="add-btn" onclick="addToCart(this)">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-visual reveal">
+    <div class="about-badge-circle">
+      <div class="about-inner-circle"></div>
+      <div class="about-logo-placeholder">
+        <div class="big-icon">🍕🍔</div>
+        <h3>DOLCE VITTA</h3>
+        <p>Desde 2015</p>
+      </div>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-number">5K+</div>
+        <div class="stat-label">Clientes Felices</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">11 años</div>
+        <div class="stat-label">De Experiencia</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <div class="section-label">Quiénes somos</div>
+    <h2 class="section-title">Una historia de <em>sabor</em> y pasión</h2>
+    <div class="section-divider"></div>
+    <p>Dolce Vitta nació de un sueño sencillo: llevar a cada mesa el sabor genuino de la comida hecha con amor. Comenzamos como un pequeño emprendimiento familiar y hoy somos referentes de la comida artesanal en nuestra ciudad.</p>
+    <p>Nuestras Prepizzas y Burganzas Rellenas son el resultado de años de experimentación, ingredientes cuidadosamente seleccionados y la pasión de dos personas que creen que la comida es el mejor idioma del mundo.</p>
+    <ul class="values-list">
+      <li>Ingredientes 100% frescos y naturales</li>
+      <li>Preparación artesanal en cada pedido</li>
+      <li>Entrega rápida sin sacrificar calidad</li>
+      <li>Innovación constante en el menú</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="reveal">
+    <div class="section-label" style="text-align:center;">Lo que dicen</div>
+    <h2 class="section-title" style="text-align:center;">Nuestros <em>Clientes</em></h2>
+    <div class="section-divider" style="margin: 0 auto;"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">La burganza más rica que he probado en mi vida. El huevo frito encima es un toque genial que no esperaba. Ya es mi lugar favorito para pedir a domicilio.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MA</div>
+        <div>
+          <div class="author-name">María Alejandra</div>
+          <div class="author-meta">Cliente frecuente · Instagram</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">La pizza cuatro quesos llegó perfecta, caliente y con una masa increíble. Se nota que es artesanal. Los precios son justos para la calidad que ofrecen.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CR</div>
+        <div>
+          <div class="author-name">Carlos Rodríguez</div>
+          <div class="author-meta">Google Reviews · ⭐5/5</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Pedí para una reunión familiar y todos quedaron encantados. La atención es excelente y el tiramisú de postre fue la cereza del pastel. ¡100% recomendado!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LP</div>
+        <div>
+          <div class="author-name">Laura Pérez</div>
+          <div class="author-meta">WhatsApp Reseña</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="order-bg"></div>
+  <div class="order-container">
+    <div class="reveal">
+      <div class="section-label">Fácil y rápido</div>
+      <h2 class="section-title">Haz tu <em>Pedido</em></h2>
+      <div class="section-divider" style="margin: 0 auto 1rem;"></div>
+      <p style="color:var(--gray); font-weight:300; font-size:0.95rem;">Completa el formulario y nos comunicamos contigo para confirmar y coordinar la entrega.</p>
+    </div>
+    <form id="orderForm" class="order-form reveal" onsubmit="submitOrder(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nameInput">Tu Nombre</label>
+          <input id="nameInput" name="name" type="text" placeholder="Ej: Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label for="phoneInput">Teléfono / WhatsApp</label>
+          <input id="phoneInput" name="phone" type="tel" placeholder="+57 300 000 0000" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="addressInput">Dirección de Entrega</label>
+        <input id="addressInput" name="address" type="text" placeholder="Calle, número, barrio, ciudad" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="productSelect">Producto Principal</label>
+          <select id="productSelect" name="product" required>
+            <option value="">— Selecciona —</option>
+            <option>🍕 Pizza Dolce Clásica</option>
+            <option>🍔 Burganzas</option>
+            <option>🍕 Pizza Cuatro Quesos</option>
+            <option>🍔 Burganza La Vitta</option>
+            <option>🍔 Burganza Doble Gold</option>
+            <option>🍔 Burganza Veggie</option>
+            <option>🧱 Prepizza Clásica</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="paymentSelect">Método de Pago</label>
+          <select id="paymentSelect" name="payment">
+            <option>Efectivo</option>
+            <option>Transferencia / MP</option>
+            <option>Debito</option>
+            <option>Tarjeta (credito)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notesInput">Notas adicionales</label>
+        <textarea id="notesInput" name="notes" placeholder="Ingredientes extra, instrucciones especiales, sin cebolla, etc."></textarea>
+      </div>
+      <button type="submit" class="form-submit">✦ Enviar Pedido por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-header reveal">
+    <div class="section-label">Preguntas frecuentes</div>
+    <h2 class="section-title">Dudas que cierran pedidos</h2>
+    <div class="section-divider" style="margin: 0 auto 1rem;"></div>
+    <p style="color:var(--gray); font-weight:300; font-size:0.95rem; line-height:1.7;">Las preguntas frecuentes deben resolver fricción y acelerar la decisión de compra. Respondé claro y con confianza.</p>
+  </div>
+  <div class="faq-grid reveal">
+    <div class="faq-item">
+      <h4>1. ¿Cuál es el tiempo de entrega?</h4>
+      <p>30 a 45 min según zona y demanda. En lluvia puede demorar 15 min más. Te avisamos por WhatsApp cuando sale el pedido.</p>
+    </div>
+    <div class="faq-item">
+      <h4>2. ¿Cuál es el mínimo de pedido y costo de envío?</h4>
+      <p>Mínimo $8.000. Envío $1.500 zona centro, $2.500 barrios. Gratis en pedidos +$20.000.</p>
+    </div>
+    <div class="faq-item">
+      <h4>3. ¿Hacen envíos a [barrio X]?</h4>
+      <p>Sí, cubrimos todo Posadas dentro de Av. Circunvalación. Fuera de ahí consultanos.</p>
+    </div>
+    <div class="faq-item">
+      <h4>4. ¿Puedo modificar la pizza/hamburguesa?</h4>
+      <p>Sí. Sacar ingredientes sin costo. Agregar tiene precio extra según ingrediente. No podemos cambiar masas o tipos de pan.</p>
+    </div>
+    <div class="faq-item">
+      <h4>5. ¿Tienen opciones sin TACC / veganas / vegetarianas?</h4>
+      <p>Sí. Pizza con masa sin TACC +$2.000. Hamburguesa vegana de lentejas. Avisá al hacer el pedido para evitar contaminación cruzada.</p>
+    </div>
+    <div class="faq-item">
+      <h4>6. ¿Qué tamaño tiene la pizza?</h4>
+      <p>Individual 28cm - 4 porciones. Grande 35cm - 8 porciones. Familiar 40cm - 12 porciones.</p>
+    </div>
+    <div class="faq-item">
+      <h4>7. ¿Qué medios de pago aceptan?</h4>
+      <p>Efectivo, Mercado Pago, transferencias, tarjetas. Tenemos 10% de descuento en efectivo y transferencia.</p>
+    </div>
+    <div class="faq-item">
+      <h4>8. ¿Tienen promos del día?</h4>
+      <p>2x1 en pizzas martes y jueves. Combo hamburguesa + papas + gaseosa todos los días. Mirá el estado de WhatsApp o Instagram.</p>
+    </div>
+    <div class="faq-item">
+      <h4>9. ¿La carne es 100% vacuna?</h4>
+      <p>Sí, medallón 150gr 100% carne vacuna sin rellenos. No usamos soja.</p>
+    </div>
+    <div class="faq-item">
+      <h4>10. ¿La masa es casera?</h4>
+      <p>Sí, fermentación 48h. Por eso a veces tardamos un poco más pero queda crocante por fuera y esponjosa por dentro.</p>
+    </div>
+    <div class="faq-item">
+      <h4>11. Mi pedido llegó mal/frío. ¿Qué hago?</h4>
+      <p>Escribinos en el momento al WhatsApp 0376-XXXXXXX con foto. Te lo reponemos o reembolsamos sin preguntas.</p>
+    </div>
+    <div class="faq-item">
+      <h4>12. ¿Puedo hacer el pedido para más tarde?</h4>
+      <p>Sí. Tomamos pedidos programados con 2h de anticipación. Especial para cumpleaños y eventos.</p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- CONTACTO -->
+<div id="contacto">
+  <div class="contact-left">
+    <h2>¿TIENES ALGUNA DUDA?</h2>
+    <p>Estamos listos para atenderte con gusto</p>
+  </div>
+  <div class="contact-right">
+    <a href="https://wa.me/+543764288102" class="contact-item">
+      <span class="icon">📱</span>
+      <div class="contact-item-text">
+        <div class="label">WhatsApp</div>
+        <div class="value">+54 3764 288102</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/javierfabian210786/" class="contact-item">
+      <span class="icon">📷</span>
+      <div class="contact-item-text">
+        <div class="label">Instagram</div>
+        <div class="value">@dolcevitta</div>
+      </div>
+    </a>
+    <div class="contact-item">
+      <span class="icon">🕐</span>
+      <div class="contact-item-text">
+        <div class="label">Horario</div>
+        <div class="value">Lun–Dom 11am–10pm</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">DOLCE VITTA</span>
+    <p>Innovación de la comida fast. Pizzas artesanales y burganzas rellenas hechas con ingredientes frescos y mucho amor. Calidad, sabor y confianza en cada pedido.</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/Javierfabian2107/" class="social-link">📘</a>
+      <a href="https://www.instagram.com/javierfabian210786/" class="social-link">📷</a>
+      <a href="https://www.threads.com/@javierfabian210786" class="social-link">@</a>
+      <a href="https://www.youtube.com/@fabianjavier" class="social-link">▶️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Menú</h4>
+    <ul>
+      <li><a href="#menu">Pizzas</a></li>
+      <li><a href="#menu">Burganzas</a></li>
+      <li><a href="#menu">Prepizzas</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Empresa</h4>
+    <ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#testimonios">Reseñas</a></li>
+      <li><a href="https://micvrfj.vercel.app/">Blog</a></li>
+      <li><a href="https://micvrfj.vercel.app/">Trabaja con Nosotros</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="https://wa.me/+543764288102" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/javierfabian210786/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.facebook.com/Javierfabian2107/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      <li><a href="#faq">Preguntas Frecuentes</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2026 <span>Dolce Vitta</span>. Todos los derechos reservados.</p>
+  <p>Hecho con <span>♥</span> para nuestros clientes</p>
+  <a href="https://micvrfj.vercel.app/" target="_blank" rel="noopener noreferrer">Misiones Advance</a>
+</div>
+
+<!-- FLOATING CART -->
+<button type="button" class="cart-fab" onclick="openCart()" aria-label="Ver carrito">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+  <span class="cart-total" id="cartTotal">$0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <strong id="toastTitle">¡Agregado!</strong>
+  <span id="toastMsg">Producto añadido al carrito</span>
+</div>
+
+<script>
+  // ===== NAV SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== REVEAL ON SCROLL =====
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ===== FAQ ACCORDION =====
+  const faqItems = document.querySelectorAll('#faq .faq-item');
+  faqItems.forEach(item => {
+    const header = item.querySelector('h4');
+    header.addEventListener('click', () => {
+      faqItems.forEach(other => {
+        if (other !== item) other.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    });
+  });
+
+  // ===== MENU FILTER =====
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'todos' || item.dataset.cat === cat) {
+        item.classList.add('visible');
+      } else {
+        item.classList.remove('visible');
+      }
+    });
+  }
+
+  // ===== CART =====
+  let cart = [];
+  let cartTotal = 0;
+
+  function addToCart(button) {
+    const item = button.closest('.menu-item');
+    if (!item) return;
+
+    const name = item.querySelector('.item-name').textContent.trim();
+    const priceText = item.querySelector('.item-price').textContent;
+    const price = parseFloat(priceText.replace(/[$.]/g, '').replace(/\./g, ''));
+
+    // Check if item already in cart
+    const existing = cart.find(cartItem => cartItem.name === name);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price, quantity: 1 });
+    }
+    cartTotal += price;
+    updateCartDisplay();
+    showToast('¡Agregado!', name + ' al carrito 🛒');
+  }
+
+  function updateCartDisplay() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = '$' + cartTotal;
+  }
+
+  function openCart() {
+    if (cart.length === 0) {
+      showToast('Tu carrito', 'El carrito está vacío');
+      return;
+    }
+    const items = cart.map(item => `${item.name} x${item.quantity} - $${item.price * item.quantity}`).join('\n');
+    showToast('Tu carrito (' + cart.reduce((sum, item) => sum + item.quantity, 0) + ')', items + '\n\nTotal: $' + cartTotal);
+  }
+
+  // ===== TOAST =====
+  function showToast(title, msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ===== ORDER =====
+  function submitOrder(event) {
+    event.preventDefault();
+    const name = document.getElementById('nameInput').value.trim() || 'Cliente';
+    const phone = document.getElementById('phoneInput').value.trim();
+    const address = document.getElementById('addressInput').value.trim();
+    const product = document.getElementById('productSelect').value;
+    const notes = document.getElementById('notesInput').value.trim();
+
+    if (!product) {
+      showToast('Atención', 'Selecciona un producto para tu pedido.');
+      return;
+    }
+    if (!phone) {
+      showToast('Atención', 'Ingresa tu teléfono o WhatsApp.');
+      return;
+    }
+
+    let cartItems = '';
+    if (cart.length > 0) {
+      cartItems = '\n*Carrito:*\n' + cart.map(item => `- ${item.name} x${item.quantity} ($${item.price * item.quantity})`).join('\n') + '\n*Total: $' + cartTotal + '*';
+    }
+
+    const msg = encodeURIComponent(
+      `¡Hola Dolce Vitta! 🍕\n\n` +
+      `*Nombre:* ${name}\n` +
+      `*Teléfono:* ${phone}\n` +
+      `*Dirección:* ${address}\n` +
+      `*Pedido Principal:* ${product}${cartItems}\n` +
+      `*Notas:* ${notes}\n\n` +
+      `¡Espero su confirmación! ✨`
+    );
+    window.open(`https://wa.me/+543764288102?text=${msg}`, '_blank', 'noopener');
+  }
+
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ===== HERO SLIDER =====
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+
+  function setSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    setSlide(currentSlide);
+  }
+
+  setInterval(nextSlide, 4000); // Auto slide every 4 seconds
+</script>
+</body>
+</html>
